@@ -1,0 +1,333 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.lp{max-width:880px;margin:0 auto;padding:0 24px;font-family:var(--font-sans);color:var(--color-text-primary)}
+
+.nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0 20px}
+.nav-logo{font-size:17px;font-weight:500;color:var(--color-text-primary)}
+.btn{display:inline-block;padding:11px 22px;border-radius:24px;font-size:14px;font-weight:500;cursor:pointer;border:none}
+.btn-purple{background:#534AB7;color:#fff}
+.btn-outline{background:transparent;color:#534AB7;border:1.5px solid #534AB7;border-radius:24px;padding:10px 22px;font-size:14px;font-weight:500;cursor:pointer}
+
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;background:#EEEDFE;border-radius:20px;padding:48px 44px 0;margin-bottom:32px;overflow:hidden}
+.hero-left{}
+.hero-tag{display:inline-block;background:#534AB7;color:#fff;font-size:12px;font-weight:500;border-radius:20px;padding:5px 14px;margin-bottom:18px}
+.hero h1{font-size:36px;font-weight:500;line-height:1.2;color:#26215C;margin-bottom:16px}
+.hero h1 span{color:#534AB7}
+.hero-sub{font-size:15px;color:#3C3489;line-height:1.6;margin-bottom:28px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+.hero-stat{display:flex;gap:20px}
+.hero-stat-item{text-align:left}
+.hero-stat-num{font-size:22px;font-weight:500;color:#26215C;display:block}
+.hero-stat-label{font-size:11px;color:#7F77DD;line-height:1.3}
+.hero-right{display:flex;justify-content:center;align-items:flex-end;padding-top:20px}
+.hero-img-block{position:relative;width:240px}
+.hero-avatar{width:240px;height:280px;background:#CEC BF6;border-radius:16px 16px 0 0;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+.hero-avatar-inner{width:180px;height:260px;background:#AFA9EC;border-radius:12px 12px 0 0;display:flex;align-items:center;justify-content:center}
+.hero-badge-float{position:absolute;top:20px;right:-16px;background:var(--color-background-primary);border-radius:12px;padding:10px 14px;border:0.5px solid var(--color-border-tertiary);min-width:130px}
+.hero-badge-float .num{font-size:20px;font-weight:500;color:#534AB7}
+.hero-badge-float .label{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+
+.trust-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:0.5px solid var(--color-border-tertiary);border-radius:16px;overflow:hidden;margin-bottom:12px;background:var(--color-background-primary)}
+.trust-item{padding:20px 20px;border-right:0.5px solid var(--color-border-tertiary)}
+.trust-item:last-child{border-right:none}
+.trust-num{font-size:28px;font-weight:500;color:#534AB7;display:block;margin-bottom:4px}
+.trust-label{font-size:12px;color:var(--color-text-secondary);line-height:1.4}
+
+.unis{display:flex;gap:0;border:0.5px solid var(--color-border-tertiary);border-top:none;border-radius:0 0 16px 16px;overflow:hidden;margin-bottom:32px;background:var(--color-background-secondary)}
+.uni-item{flex:1;padding:14px 16px;border-right:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;justify-content:center}
+.uni-item:last-child{border-right:none}
+.uni-name{font-size:13px;font-weight:500;color:var(--color-text-secondary);text-align:center;line-height:1.3}
+.uni-dot{width:28px;height:28px;border-radius:8px;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500}
+
+.section-eyebrow{font-size:12px;font-weight:500;color:#534AB7;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px}
+.section-h{font-size:24px;font-weight:500;color:var(--color-text-primary);margin-bottom:6px}
+.section-sub{font-size:15px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:28px}
+
+.pains{background:#FAECE7;border-radius:20px;padding:32px;margin-bottom:32px}
+.pains h2{font-size:20px;font-weight:500;color:#4A1B0C;margin-bottom:20px}
+.pain-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pain-card{background:#fff;border-radius:12px;padding:16px;border:0.5px solid #F0997B}
+.pain-card p{font-size:14px;color:#712B13;line-height:1.5}
+.pain-card-num{font-size:11px;font-weight:500;color:#D85A30;margin-bottom:6px}
+
+.steps-section{margin-bottom:32px}
+.steps-grid{display:flex;flex-direction:column;gap:0}
+.step-row{display:grid;grid-template-columns:56px 1fr;gap:20px;padding:20px 0;border-bottom:0.5px solid var(--color-border-tertiary);align-items:start}
+.step-row:last-child{border-bottom:none}
+.step-circle{width:44px;height:44px;border-radius:50%;background:#EEEDFE;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500;color:#534AB7;flex-shrink:0}
+.step-body h3{font-size:16px;font-weight:500;color:var(--color-text-primary);margin-bottom:6px}
+.step-body p{font-size:14px;color:var(--color-text-secondary);line-height:1.6}
+.step-pill{display:inline-block;font-size:11px;background:#E1F5EE;color:#0F6E56;border-radius:20px;padding:3px 10px;margin-top:8px}
+.step-note{background:#EEEDFE;border-radius:10px;padding:12px 14px;margin-top:10px;font-size:13px;color:#3C3489;line-height:1.5}
+
+.who{margin-bottom:32px}
+.who-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.who-card{border-radius:16px;padding:24px;border:0.5px solid var(--color-border-tertiary);background:var(--color-background-primary)}
+.who-card-tag{display:inline-block;background:#EEEDFE;color:#3C3489;font-size:12px;font-weight:500;border-radius:20px;padding:4px 12px;margin-bottom:12px}
+.who-card h3{font-size:16px;font-weight:500;color:var(--color-text-primary);margin-bottom:8px}
+.who-card p{font-size:13px;color:var(--color-text-secondary);line-height:1.5}
+
+.guarantee{background:#E1F5EE;border-radius:16px;padding:24px 28px;margin-bottom:32px;display:flex;gap:20px;align-items:flex-start}
+.g-icon{width:48px;height:48px;border-radius:50%;background:#5DCAA5;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.g-icon svg{width:22px;height:22px;fill:#04342C}
+.g-text h3{font-size:16px;font-weight:500;color:#085041;margin-bottom:6px}
+.g-text p{font-size:14px;color:#0F6E56;line-height:1.6}
+
+.faq{margin-bottom:32px}
+.faq-item{padding:18px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.faq-item:first-of-type{border-top:0.5px solid var(--color-border-tertiary)}
+.faq-q{font-size:15px;font-weight:500;color:var(--color-text-primary);margin-bottom:6px}
+.faq-a{font-size:14px;color:var(--color-text-secondary);line-height:1.6}
+
+.cta-section{background:#26215C;border-radius:20px;padding:48px 40px;margin-bottom:32px;text-align:center}
+.cta-section h2{font-size:26px;font-weight:500;color:#fff;margin-bottom:10px}
+.cta-section p{font-size:15px;color:#AFA9EC;margin-bottom:28px;line-height:1.6}
+.price-row{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:24px}
+.price-old{font-size:17px;color:#7F77DD;text-decoration:line-through}
+.price-new{font-size:34px;font-weight:500;color:#fff}
+.price-badge{background:#534AB7;color:#CECBF6;font-size:12px;padding:4px 12px;border-radius:20px}
+.cta-form{display:flex;gap:10px;max-width:440px;margin:0 auto;flex-wrap:wrap}
+.cta-input{flex:1;min-width:160px;padding:13px 16px;border-radius:10px;border:0.5px solid #534AB7;font-size:15px;background:#1a1845;color:#fff}
+.cta-input::placeholder{color:#7F77DD}
+.cta-note{font-size:12px;color:#7F77DD;margin-top:10px}
+
+.urgency{background:#534AB7;border-radius:10px;padding:12px 20px;text-align:center;font-size:14px;color:#CECBF6;margin-bottom:28px}
+.urgency strong{color:#fff;font-weight:500}
+</style>
+
+<div class="lp">
+
+<div class="nav">
+  <span class="nav-logo">Лектариум</span>
+  <button class="btn btn-purple" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Записаться на консультацию</button>
+</div>
+
+<div class="urgency">
+  <strong>Приём заявок на 2026 год открыт.</strong> Каждый куратор ведёт не более 15 выпускников — места ограничены
+</div>
+
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Сопровождение поступления — 2026</div>
+    <h1>Ваш ребёнок поступит в нужный вуз — <span>мы возьмём на себя всё</span></h1>
+    <p class="hero-sub">Персональный куратор от профориентации до приказа о зачислении. Без нервов, без ошибок в документах.</p>
+    <div class="hero-btns">
+      <button class="btn btn-purple" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Получить консультацию</button>
+      <button class="btn-outline" onclick="document.getElementById('steps').scrollIntoView({behavior:'smooth'})">Как это работает</button>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-item">
+        <span class="hero-stat-num">500+</span>
+        <span class="hero-stat-label">выпускников<br>поступили</span>
+      </div>
+      <div class="hero-stat-item">
+        <span class="hero-stat-num">84%</span>
+        <span class="hero-stat-label">поступают<br>на бюджет</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-block">
+      <div style="width:220px;height:260px;background:#AFA9EC;border-radius:16px 16px 0 0;display:flex;align-items:center;justify-content:center">
+        <svg width="64" height="64" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="24" r="14" fill="#7F77DD"/><ellipse cx="32" cy="54" rx="22" ry="12" fill="#7F77DD"/></svg>
+      </div>
+      <div class="hero-badge-float">
+        <div class="num">84%</div>
+        <div class="label">поступают на бюджет</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="trust-bar">
+  <div class="trust-item">
+    <span class="trust-num">500+</span>
+    <span class="trust-label">выпускников поступили с нашей помощью</span>
+  </div>
+  <div class="trust-item">
+    <span class="trust-num">84%</span>
+    <span class="trust-label">из них поступают на бюджет</span>
+  </div>
+  <div class="trust-item" style="border-right:none">
+    <span class="trust-num">МГУ</span>
+    <span class="trust-label">методика профориентации Профориентатор</span>
+  </div>
+</div>
+
+<div class="unis">
+  <div class="uni-item">
+    <div>
+      <div class="uni-dot" style="background:#E6F1FB;color:#185FA5">МГУ</div>
+      <div class="uni-name">МГУ</div>
+    </div>
+  </div>
+  <div class="uni-item">
+    <div>
+      <div class="uni-dot" style="background:#EEEDFE;color:#534AB7">ВШЭ</div>
+      <div class="uni-name">ВШЭ</div>
+    </div>
+  </div>
+  <div class="uni-item">
+    <div>
+      <div class="uni-dot" style="background:#E1F5EE;color:#0F6E56">МФТИ</div>
+      <div class="uni-name">МФТИ</div>
+    </div>
+  </div>
+  <div class="uni-item">
+    <div>
+      <div class="uni-dot" style="background:#FAECE7;color:#993C1D">МГТУ</div>
+      <div class="uni-name">МГТУ им. Баумана</div>
+    </div>
+  </div>
+  <div class="uni-item">
+    <div>
+      <div class="uni-dot" style="background:#FAEEDA;color:#854F0B">СПбГУ</div>
+      <div class="uni-name">СПбГУ</div>
+    </div>
+  </div>
+  <div class="uni-item" style="border-right:none">
+    <div>
+      <div class="uni-dot" style="background:#F1EFE8;color:#5F5E5A">РУДН</div>
+      <div class="uni-name">РУДН</div>
+    </div>
+  </div>
+</div>
+
+<div class="pains">
+  <h2>Узнаёте себя?</h2>
+  <div class="pain-grid">
+    <div class="pain-card">
+      <div class="pain-card-num">01</div>
+      <p>Непонятно, куда поступать — ребёнок не знает, кем хочет быть</p>
+    </div>
+    <div class="pain-card">
+      <div class="pain-card-num">02</div>
+      <p>Правила приёма меняются каждый год — невозможно уследить</p>
+    </div>
+    <div class="pain-card">
+      <div class="pain-card-num">03</div>
+      <p>Боитесь ошибиться с документами или пропустить нужный дедлайн</p>
+    </div>
+    <div class="pain-card">
+      <div class="pain-card-num">04</div>
+      <p>После ЕГЭ — паника: баллы не такие, как ожидали, и непонятно что делать</p>
+    </div>
+  </div>
+</div>
+
+<div class="steps-section" id="steps">
+  <div class="section-eyebrow">Как мы работаем</div>
+  <div class="section-h">Полный путь от «не знаем» до зачисления</div>
+  <p class="section-sub">Куратор сопровождает вас на каждом этапе</p>
+  <div class="steps-grid">
+    <div class="step-row">
+      <div class="step-circle">1</div>
+      <div class="step-body">
+        <h3>Профориентация</h3>
+        <p>Тестирование по методике Профориентатор (Центр МГУ) — 157 вопросов. Затем консультация с тьютором: разбираем результаты и выстраиваем вектор.</p>
+        <span class="step-pill">~2 часа суммарно</span>
+      </div>
+    </div>
+    <div class="step-row">
+      <div class="step-circle">2</div>
+      <div class="step-body">
+        <h3>Индивидуальная карта вузов</h3>
+        <p>Подбираем 5 вузов × 5 направлений в каждом с учётом профориентации, прогнозируемых баллов и шансов на поступление.</p>
+        <div class="step-note">5 вузов + 5 направлений в каждом — от надёжных до амбициозных. Сопровождение до 7 августа, дня приказа о зачислении.</div>
+      </div>
+    </div>
+    <div class="step-row">
+      <div class="step-circle">3</div>
+      <div class="step-body">
+        <h3>Адаптация карты после ЕГЭ</h3>
+        <p>Баллы оказались выше или ниже? Оперативно перестраиваем карту. Не паника — план.</p>
+        <span class="step-pill">Реагируем в течение суток</span>
+      </div>
+    </div>
+    <div class="step-row">
+      <div class="step-circle">4</div>
+      <div class="step-body">
+        <h3>Подача документов</h3>
+        <p>Собираем документы, составляем календарь подачи, помогаем с расстановкой приоритетов внутри вузов.</p>
+        <span class="step-pill">Без ошибок и пропущенных дедлайнов</span>
+      </div>
+    </div>
+    <div class="step-row">
+      <div class="step-circle">5</div>
+      <div class="step-body">
+        <h3>Финальное решение о зачислении</h3>
+        <p>Анализируем конкурсные списки, взвешиваем риски и вместе принимаем финальное решение — куда отдавать согласие.</p>
+        <span class="step-pill">До 7 августа — дня приказа</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="guarantee">
+  <div class="g-icon">
+    <svg viewBox="0 0 22 22"><path d="M11 2L4 5.5v6c0 4.5 3 7.5 7 8.5 4-1 7-4 7-8.5v-6L11 2z"/></svg>
+  </div>
+  <div class="g-text">
+    <h3>Работаем до результата</h3>
+    <p>Сотрудничество заканчивается в момент публикации приказа о зачислении — 7 августа. Вы не остаётесь один на один с решением в самый ответственный момент.</p>
+  </div>
+</div>
+
+<div class="who">
+  <div class="section-eyebrow">Кому подходит</div>
+  <div class="section-h">Для каких родителей и выпускников</div>
+  <div style="height:20px"></div>
+  <div class="who-grid">
+    <div class="who-card">
+      <div class="who-card-tag">9 класс</div>
+      <h3>Выстроить стратегию заранее</h3>
+      <p>Есть время выбрать правильные предметы ЕГЭ и прийти к выпускному году с готовым планом — без паники в последний момент.</p>
+    </div>
+    <div class="who-card">
+      <div class="who-card-tag">11 класс</div>
+      <h3>Полное сопровождение до зачисления</h3>
+      <p>От карты вузов до приказа. Освобождаем выпускника и родителей от стресса, рутины и страха ошибиться.</p>
+    </div>
+  </div>
+</div>
+
+<div class="faq">
+  <div class="section-eyebrow">Частые вопросы</div>
+  <div class="section-h">То, что спрашивают чаще всего</div>
+  <div style="height:16px"></div>
+  <div class="faq-item">
+    <p class="faq-q">Чем это отличается от самостоятельного изучения сайтов вузов?</p>
+    <p class="faq-a">Мы следим за изменениями правил приёма круглый год, знаем неочевидную специфику каждого вуза и помогаем принимать решения на основе данных — не интуиции. Плюс куратор рядом в момент паники после ЕГЭ.</p>
+  </div>
+  <div class="faq-item">
+    <p class="faq-q">Когда лучше начинать?</p>
+    <p class="faq-a">Чем раньше — тем спокойнее. Выпускники, начинающие в 9 классе, приходят к ЕГЭ с готовой стратегией. Но мы помогаем и тем, кто обращается уже в 11 классе.</p>
+  </div>
+  <div class="faq-item">
+    <p class="faq-q">Что если баллы ЕГЭ окажутся сильно ниже ожидаемых?</p>
+    <p class="faq-a">Именно для этого и нужен куратор. Оперативно пересматриваем карту, находим варианты с реальными шансами и помогаем принять взвешенное решение без паники.</p>
+  </div>
+  <div class="faq-item">
+    <p class="faq-q">Вы работаете только с московскими вузами?</p>
+    <p class="faq-a">Нет, рассматриваем вузы по всей России — исходя из предпочтений и шансов конкретного выпускника.</p>
+  </div>
+</div>
+
+<div class="cta-section" id="cta">
+  <h2>Оставьте заявку на бесплатную консультацию</h2>
+  <p>Расскажем, как выстроить стратегию поступления именно для вашего ребёнка</p>
+  <div class="price-row">
+    <span class="price-old">55 000 ₽</span>
+    <span class="price-new">49 000 ₽</span>
+    <span class="price-badge">до 1 мая</span>
+  </div>
+  <div class="cta-form">
+    <input class="cta-input" type="text" placeholder="Ваше имя" />
+    <input class="cta-input" type="tel" placeholder="Телефон" />
+    <button class="btn btn-purple" style="width:100%;border-radius:10px;padding:13px;font-size:15px;margin-top:2px" onclick="">Записаться на консультацию →</button>
+  </div>
+  <p class="cta-note">Нажимая кнопку, вы соглашаетесь с политикой обработки персональных данных</p>
+</div>
+
+</div>
